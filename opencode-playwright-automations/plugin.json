@@ -1,0 +1,24 @@
+{
+  "name": "playwright-automations-plugin",
+  "displayName": "Playwright Automations",
+  "version": "1.0.0",
+  "description": "Config-driven Playwright screenshots, session videos, and API CRUD smoke tests for any web project. Ships CJS and ESM templates plus optional Laravel helpers, and registers the playwright-automations skill on load.",
+  "suggestedPrompts": [
+    "Screenshot every page of this web app with Playwright and build a gallery",
+    "Record a walkthrough video of this site's public, admin, and user sections",
+    "Run an API CRUD smoke test against this project's endpoints"
+  ],
+  "author": {
+    "name": "OpenCode User"
+  },
+  "license": "MIT",
+  "keywords": [
+    "playwright",
+    "screenshots",
+    "video",
+    "testing",
+    "automation",
+    "gallery",
+    "api-crud"
+  ]
+}

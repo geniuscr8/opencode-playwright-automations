@@ -1,0 +1,7 @@
+# Playwright automation outputs — append to the target project's .gitignore
+node_modules/
+screenshots/
+test-results/
+.env
+*.webm
+playwright-report/

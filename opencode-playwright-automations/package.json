@@ -1,0 +1,29 @@
+{
+  "name": "opencode-playwright-automations",
+  "version": "1.0.0",
+  "description": "Bundled OpenCode plugin + skill: config-driven Playwright screenshots, session videos, and API CRUD smoke tests for any web project (CJS and ESM templates, Laravel helpers included).",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "skills",
+    "README.md"
+  ],
+  "scripts": {
+    "check": "node --check src/index.js"
+  },
+  "keywords": [
+    "opencode",
+    "playwright",
+    "screenshots",
+    "video-recording",
+    "api-testing",
+    "e2e"
+  ],
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  }
+}

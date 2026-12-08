@@ -1,0 +1,94 @@
+{
+  "projectName": "My Web App",
+  "baseUrl": "http://localhost:3000",
+  "outputDir": "screenshots",
+  "viewport": { "width": 1440, "height": 900 },
+  "deviceScaleFactor": 1,
+  "fullPage": true,
+  "imageType": "jpeg",
+  "imageQuality": 92,
+  "pageDelayMs": 600,
+  "scrollPauseMs": 120,
+  "navTimeoutMs": 60000,
+  "waitUntil": "load",
+  "health": { "retries": 10, "retryMs": 3000, "timeoutMs": 5000 },
+  "video": { "enabled": false, "size": { "width": 1440, "height": 900 } },
+  "groups": {
+    "public": {
+      "routes": [
+        { "path": "/", "name": "01-home", "label": "Homepage" },
+        { "path": "/about", "name": "02-about", "label": "About" },
+        { "path": "/products", "name": "03-products", "label": "Products" },
+        { "path": "/products/detail", "name": "04-product-detail", "label": "Product Detail (dynamic)", "discoverFrom": "/products", "linkSelector": "a[href*=\"/products/\"]", "limit": 1 },
+        { "path": "/login", "name": "05-login", "label": "Login", "captureBeforeLogin": true },
+        { "path": "/register", "name": "06-register", "label": "Register", "captureBeforeLogin": true }
+      ]
+    },
+    "admin": {
+      "auth": {
+        "loginPath": "/admin/login",
+        "successUrlContains": "/admin",
+        "emailEnv": "ADMIN_EMAIL",
+        "passwordEnv": "ADMIN_PASSWORD",
+        "autoRegister": false
+      },
+      "routes": [
+        { "path": "/admin/login", "name": "00-admin-login", "label": "Admin Login", "captureBeforeLogin": true },
+        { "path": "/admin/dashboard", "name": "21-admin-dashboard", "label": "Admin Dashboard" },
+        { "path": "/admin/products", "name": "22-admin-products", "label": "Admin Products" }
+      ]
+    },
+    "user": {
+      "auth": {
+        "loginPath": "/login",
+        "registerPath": "/register",
+        "successUrlContains": "/account",
+        "emailEnv": "USER_EMAIL",
+        "passwordEnv": "USER_PASSWORD",
+        "nameEnv": "USER_NAME",
+        "autoRegister": true,
+        "testUserName": "Test Customer"
+      },
+      "routes": [
+        { "path": "/account", "name": "u2-account-dashboard", "label": "Account Dashboard" },
+        { "path": "/cart", "name": "u3-cart", "label": "Cart" },
+        { "path": "/checkout", "name": "u4-checkout", "label": "Checkout" }
+      ]
+    }
+  },
+  "api": {
+    "title": "Admin API CRUD Test",
+    "basePath": "/api/v1",
+    "allowMutation": false,
+    "reportDir": "test-results/logs",
+    "login": {
+      "path": "/login",
+      "emailEnv": "ADMIN_EMAIL",
+      "passwordEnv": "ADMIN_PASSWORD",
+      "tokenField": "token",
+      "extra": { "intent": "admin" }
+    },
+    "logoutPath": "/logout",
+    "checkAfterLogoutPath": "/admin/dashboard",
+    "checks": [
+      { "name": "GET dashboard", "path": "/admin/dashboard", "expectStatus": [200] }
+    ],
+    "resources": [
+      {
+        "name": "categories",
+        "path": "/admin/categories",
+        "expectListArray": true,
+        "payload": { "name": "Test Cat {{ts}}", "slug": "test-cat-{{ts}}", "description": "automated CRUD test", "is_active": true },
+        "updatePayload": { "name": "Updated Cat {{ts}}" },
+        "cleanup": true
+      },
+      {
+        "name": "products",
+        "path": "/admin/products",
+        "payload": { "name": "CRUD Test Product {{ts}}", "description": "Automated test product - safe to delete", "price": 99999, "sku": "SKU-{{ts}}", "featured": false, "in_stock": true, "stock_quantity": 5 },
+        "updatePayload": { "price": 111111 },
+        "cleanup": true
+      }
+    ]
+  }
+}

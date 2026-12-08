@@ -1,0 +1,68 @@
+{
+  "_comment": "Worked example: the original Roar Energy Solutions route tables, converted to the generic groups schema. Copy into playwright.config.json > groups and adapt paths/labels to your project. Discovery from source always wins over this example.",
+  "groups": {
+    "public": {
+      "routes": [
+        { "path": "/", "name": "01-home", "label": "Homepage" },
+        { "path": "/about", "name": "02-about", "label": "About Us" },
+        { "path": "/services", "name": "03-services", "label": "Services" },
+        { "path": "/residential-solutions", "name": "04-residential", "label": "Residential Solutions" },
+        { "path": "/commercial-solutions", "name": "05-commercial", "label": "Commercial Solutions" },
+        { "path": "/solar-lighting", "name": "06-solar-lighting", "label": "Solar Lighting" },
+        { "path": "/products", "name": "07-products", "label": "Products Storefront" },
+        { "path": "/catalog", "name": "08-catalog", "label": "Technical Catalog" },
+        { "path": "/contact", "name": "09-contact", "label": "Contact / Quote" },
+        { "path": "/login", "name": "10-login", "label": "Login", "captureBeforeLogin": true },
+        { "path": "/register", "name": "11-register", "label": "Register", "captureBeforeLogin": true },
+        { "path": "/cart", "name": "12-cart", "label": "Shopping Cart (Guest)" },
+        { "path": "/privacy", "name": "13-privacy", "label": "Privacy Policy" },
+        { "path": "/terms", "name": "14-terms", "label": "Terms of Service" }
+      ]
+    },
+    "admin": {
+      "auth": {
+        "loginPath": "/admin/login",
+        "successUrlContains": "/admin/dashboard",
+        "emailEnv": "ADMIN_EMAIL",
+        "passwordEnv": "ADMIN_PASSWORD",
+        "autoRegister": false
+      },
+      "routes": [
+        { "path": "/admin/login", "name": "20-admin-login", "label": "Admin Login", "captureBeforeLogin": true },
+        { "path": "/admin/dashboard", "name": "21-admin-dashboard", "label": "Admin Dashboard" },
+        { "path": "/admin/products", "name": "22-admin-products", "label": "Admin Products" },
+        { "path": "/admin/products/create", "name": "22b-admin-product-new", "label": "Admin New Product Form" },
+        { "path": "/admin/categories", "name": "23-admin-categories", "label": "Admin Categories" },
+        { "path": "/admin/orders", "name": "24-admin-orders", "label": "Admin Orders" },
+        { "path": "/admin/users", "name": "25-admin-users", "label": "Admin Users" },
+        { "path": "/admin/user-activities", "name": "26-admin-activities", "label": "Admin User Activities" },
+        { "path": "/admin/services", "name": "27-admin-services", "label": "Admin Services" },
+        { "path": "/admin/services/create", "name": "27b-admin-service-new", "label": "Admin New Service Form" },
+        { "path": "/admin/testimonials", "name": "28-admin-testimonials", "label": "Admin Testimonials" },
+        { "path": "/admin/faqs", "name": "29-admin-faqs", "label": "Admin FAQs" },
+        { "path": "/admin/team", "name": "30-admin-team", "label": "Admin Team" },
+        { "path": "/admin/messages", "name": "31-admin-messages", "label": "Admin Messages Inbox" },
+        { "path": "/admin/settings", "name": "32-admin-settings", "label": "Admin Site Settings" },
+        { "path": "/admin/notifications", "name": "33-admin-notifications", "label": "Admin Notifications" },
+        { "path": "/admin/email-configs", "name": "34-admin-email-configs", "label": "Admin Email Configs" }
+      ]
+    },
+    "user": {
+      "auth": {
+        "loginPath": "/login",
+        "registerPath": "/register",
+        "successUrlContains": "/account",
+        "emailEnv": "USER_EMAIL",
+        "passwordEnv": "USER_PASSWORD",
+        "nameEnv": "USER_NAME",
+        "autoRegister": true,
+        "testUserName": "Test Customer"
+      },
+      "routes": [
+        { "path": "/account", "name": "u2-account-dashboard", "label": "User Account Dashboard" },
+        { "path": "/cart", "name": "u3-cart", "label": "User Cart (Logged In)" },
+        { "path": "/checkout", "name": "u4-checkout", "label": "Checkout" }
+      ]
+    }
+  }
+}
