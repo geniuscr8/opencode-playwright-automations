@@ -1,0 +1,25 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate bundle (syntax, JSON, versions, anchors, artifacts)
+        run: npm run validate
+      - name: Pack dry-run
+        run: npm pack --dry-run
+      - name: Shell syntax check for setup scripts
+        run: |
+          sh -n setup.sh
+          sh -n install-plugin.sh

@@ -1,0 +1,28 @@
+# Dependencies and installed drivers
+node_modules/
+playwright-core/
+playwright/
+
+# Generated Playwright artifacts (never commit captures, videos, or reports)
+screenshots/
+test-results/
+playwright-report/
+*.webm
+*.jpg
+*.log
+
+# Secrets — fill locally from .env.example, never commit
+.env
+.env.*
+!.env.example
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# npm pack output
+*.tgz

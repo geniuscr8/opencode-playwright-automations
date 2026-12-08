@@ -25,7 +25,7 @@ The original Roar Energy Solutions automation scripts were generalized into this
    - [Global skill only](#option-2-global-skill-only)
    - [Plugin registration](#option-3-register-the-bundled-plugin)
    - [Project-local installation](#option-4-project-local-skill--plugin)
-   - [Manual/the agent scaffold tool](#option-5-manual-installation-or-the-agents-scaffold-tool)
+   - [Manual/the agent scaffold tool](#option-5-manual-installation-or-the-agent-scaffold-tool)
 5. [First run in a target project](#first-run-in-a-target-project)
 6. [Running the three modes](#running-the-three-modes)
 7. [Outputs](#outputs)
