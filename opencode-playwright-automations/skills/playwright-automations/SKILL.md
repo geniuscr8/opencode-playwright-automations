@@ -40,7 +40,9 @@ you found and confirm before running.
 ### 3. Scaffold templates into the target project
 
 Preferred: the bundled plugin's `playwright_automations_scaffold` tool
-(`targetDir`, `variant: "cjs"|"esm"`). Manual equivalent:
+(`targetDir`, `variant: "cjs"|"esm"`), or the bundle auto-setup scripts
+(`setup.sh` / `setup.ps1`, including `--dry-run`, `--scope`, `--variant`,
+and `--create-env`). Manual equivalent:
 
 ```sh
 # CJS projects

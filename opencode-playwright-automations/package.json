@@ -10,7 +10,11 @@
   "files": [
     "src",
     "skills",
-    "README.md"
+    "README.md",
+    "setup.sh",
+    "setup.ps1",
+    "install-plugin.sh",
+    "plugin.json"
   ],
   "scripts": {
     "check": "node --check src/index.js"
