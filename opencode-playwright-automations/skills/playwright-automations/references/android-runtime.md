@@ -42,9 +42,9 @@ linux/darwin/win32). Two consequences:
    desktop). Verified end-to-end (screenshots/videos/api-crud) on device.
 2. **ESM templates**: `import` declarations hoist above any spoof code, so
    the driver evaluates before the spoof runs. On Android either use the
-   CJS variant, or preload the spoof:
-   `node --import ./spoof-platform.mjs e2e/screenshots.mjs` where
-   `spoof-platform.mjs` defines `process.platform` as `'linux'`.
+   CJS variant, or copy `assets/templates/esm/spoof-platform.mjs` next to
+   the entrypoints and preload it:
+   `node --import ./spoof-platform.mjs e2e/screenshots.mjs`.
 
 ## Servers and ports
 
